@@ -65,7 +65,7 @@ pip install wryview
 `webkit2gtk4.1`、`gtk3`）。`-dev` 包只在从源码构建时需要。
 
 **Python：** 3.10+；3.14 自由线程有独立的 `cp314t` wheel，3.15+ 使用
-`abi3.abi3t` wheel，GIL 与自由线程构建通用。从源码构建需要 Rust 1.85+（PyO3 0.30）。
+`abi3.abi3t` wheel，GIL 与自由线程构建通用。从源码构建需要 Rust 1.92+。
 
 ## 🧑‍💻 使用示例
 

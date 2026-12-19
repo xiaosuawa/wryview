@@ -73,7 +73,7 @@ from source.
 
 **Python:** 3.10+; free-threaded 3.14 has its own `cp314t` wheel, and 3.15+
 uses the `abi3.abi3t` wheel, which works on both the GIL and free-threaded
-builds. Building from source requires Rust 1.85+ (PyO3 0.30).
+builds. Building from source requires Rust 1.92+.
 
 ## 🧑‍💻 Usage
 
