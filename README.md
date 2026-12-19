@@ -49,13 +49,14 @@ Starting a new desktop app from scratch? Try **[LumiView](https://github.com/xia
   extensions (macOS `accept_first_mouse`, Windows `browser_accelerator_keys`,
   Linux `extension_path`) are not wrapped yet.
 - **Cross-platform** — Windows (WebView2), macOS (WKWebView), Linux
-  (WebKitGTK 4.1). The Python API is the same; platform-specific details are
+  (WebKitGTK 4.1, 2.40+). The Python API is the same; platform-specific details are
   noted below.
 - **Framework-agnostic** — embed into Qt, tkinter/wxPython (platform-dependent),
   or any native window via HWND / NSView / X11 XID. On Wayland, pass a GTK
   container and `parent_hwnd_kind=WindowHandleKind.Gtk`.
 - **Prebuilt wheels** — `pip install wryview` for CPython 3.10–3.15, including
-  free-threaded 3.14 (`cp314t`) and free-threaded 3.15+ (`abi3.abi3t` wheels).
+  free-threaded 3.14 (`cp314t`) and free-threaded 3.15+ (`abi3.abi3t` wheels),
+  on Windows x64/x86, macOS arm64/x86_64, and Linux x86_64/aarch64.
 
 ## ⬇️ Installation
 
@@ -65,8 +66,8 @@ pip install wryview
 
 **Windows:** WebView2 Runtime is required (often preinstalled on Windows 11 and
 recent Windows 10, or [download](https://developer.microsoft.com/microsoft-edge/webview2/)).
-**macOS:** WKWebView is built in.
-**Linux:** WebKitGTK 4.1 and GTK 3 runtime libraries are required
+**macOS:** WKWebView is built in. Proxy support requires macOS 14+.
+**Linux:** WebKitGTK 4.1 (2.40+) and GTK 3 runtime libraries are required
 (Debian/Ubuntu: `libwebkit2gtk-4.1-0`, `libgtk-3-0`; Fedora:
 `webkit2gtk4.1`, `gtk3`). The `-dev` packages are only needed when building
 from source.

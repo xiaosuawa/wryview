@@ -43,13 +43,14 @@ wryview 是**组件**而非框架：它只提供 webview，窗口、事件循环
   DevTools、缩放、下载、主题（Windows）、共享 `WebContext` 等。wry 的平台专属
   builder 扩展（macOS `accept_first_mouse`、Windows `browser_accelerator_keys`、
   Linux `extension_path`）尚未封装。
-- **跨平台** — Windows（WebView2）、macOS（WKWebView）、Linux（WebKitGTK 4.1）。
-  Python API 一致；平台差异见下文。
+- **跨平台** — Windows（WebView2）、macOS（WKWebView）、Linux（WebKitGTK 4.1，
+  2.40+）。Python API 一致；平台差异见下文。
 - **框架无关** — 可嵌入 Qt、tkinter/wxPython（取决于平台），或任何原生窗口
   （HWND / NSView / X11 XID）。Wayland 下需要传 GTK container 并设置
   `parent_hwnd_kind=WindowHandleKind.Gtk`。
 - **预编译 Wheel** — `pip install wryview`，支持 CPython 3.10–3.15，包括
-  3.14 自由线程（`cp314t`）与 3.15+ 自由线程（`abi3.abi3t` wheel）。
+  3.14 自由线程（`cp314t`）与 3.15+ 自由线程（`abi3.abi3t` wheel），覆盖
+  Windows x64/x86、macOS arm64/x86_64 与 Linux x86_64/aarch64。
 
 ## ⬇️ 安装
 
@@ -59,8 +60,8 @@ pip install wryview
 
 **Windows：** 需要 WebView2 Runtime（Windows 11 和较新的 Windows 10 通常已内置，
 或[下载](https://developer.microsoft.com/microsoft-edge/webview2/)）。
-**macOS：** WKWebView 系统内置。
-**Linux：** 需要 WebKitGTK 4.1 和 GTK 3 运行时库
+**macOS：** WKWebView 系统内置。代理支持需要 macOS 14+。
+**Linux：** 需要 WebKitGTK 4.1（2.40+）和 GTK 3 运行时库
 （Debian/Ubuntu：`libwebkit2gtk-4.1-0`、`libgtk-3-0`；Fedora：
 `webkit2gtk4.1`、`gtk3`）。`-dev` 包只在从源码构建时需要。
 
