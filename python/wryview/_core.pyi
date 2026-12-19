@@ -206,8 +206,10 @@ class WebView:
             custom_protocols: Dict mapping scheme names to async handlers.
                 Handler signature: ``(method, uri, headers, body, respond)``.
                 Call ``respond(status, headers, body)`` to reply (any thread OK).
+                Request bodies are delivered on all platforms; on Linux this
+                requires WebKitGTK 2.40+.
             proxy: Dict with ``"type"`` (``"http"`` or ``"socks5"``), ``"host"``,
-                and ``"port"``.
+                and ``"port"``. On macOS this requires macOS 14+.
             back_forward_gestures: Enable two-finger swipe for back/forward
                 navigation.
             clipboard: Enable clipboard access (Windows/Linux).  Default ``True``.

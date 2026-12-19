@@ -1,6 +1,6 @@
 [package]
 name = "wryview"
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 description = "Python binding for wry — embeddable cross-platform WebView."
 
@@ -10,7 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
-wry = { version = "0.58", features = ["devtools"] }
+wry = { version = "0.58", features = ["devtools", "linux-body", "mac-proxy"] }
 raw-window-handle = "0.6"
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
